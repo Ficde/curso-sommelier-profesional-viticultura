@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Viticultura</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos clave del cultivo de la vid: fisonomía de la planta, partes del racimo y la baya, ciclo anual de la vid, etapas del desarrollo del grano y factores básicos que influyen en la calidad del vino.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Análisis del impacto del clima, suelo, manejo de la canopia, poda, riego y plagas sobre la calidad de la uva; evaluación de las etapas del ciclo de la vid, los sistemas de poda y el rol del terruño en el estilo del vino.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Situaciones reales de viñedo: decisiones sobre vendimia, gestión de heladas, granizo, mildiu, oídio y Botrytis, manejo del riego en momentos críticos y respuesta frente a plagas como la filoxera.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Ejercitación en reconocer formas de racimos y bayas, planificar poda seca y verde, diseñar esquemas de riego, elegir suelos y orientaciones del viñedo y aplicar buenas prácticas vitícolas para obtener uvas de alta calidad.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+     // ===== ACTIVIDADES: Viticultura – Sommelier Profesional ===
+
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+
+  sintesis: [
+    {
+      type: 'text',
+      badge: 'Viñedo',
+      title: 'El vino nace en la viña',
+      instruction: 'Con tus palabras: ¿por qué se dice que “un buen vino nace en el viñedo”?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('viñedo') || v.includes('viña') || v.includes('cultivo')) c++;
+        if (v.includes('calidad') || v.includes('materia prima') || v.includes('uva')) c++;
+        if (v.includes('sana') || v.includes('bien cuidada') || v.includes('sin excesiva explotacion')) c++;
+        if (v.includes('ciclo vegetal') || v.includes('ciclo de la planta') || v.includes('vitivinicultura')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en el estado sanitario y el manejo del viñedo como base de la calidad del vino.',
+      explanation: 'La viticultura moderna reconoce que la calidad del vino depende de una viña sana, bien cuidada y manejada respetando el ciclo de la planta, evitando explotaciones excesivas que generen vinos desequilibrados.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Fisonomía',
+      title: 'Partes principales de la vid',
+      instruction: 'Nombrá y describí brevemente las dos grandes zonas de la planta de vid y algunos de sus componentes.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('raiz') || v.includes('raíces') || v.includes('parte enterrada')) c++;
+        if (v.includes('parte aerea') || v.includes('tronco') || v.includes('brazos') || v.includes('sarmientos') || v.includes('hojas')) c++;
+        if (v.includes('yemas') || v.includes('inflorescencias') || v.includes('racimos') || v.includes('zarcillos')) c++;
+        return c >= 2;
+      },
+      tutor: 'Separá la parte enterrada (raíces) de la parte aérea (tronco, brazos, sarmientos, hojas, racimos).',
+      explanation: 'La vid presenta una parte enterrada formada por raíces y raicillas, encargadas de absorber agua y nutrientes, y una parte aérea con tronco, brazos, sarmientos, hojas, yemas e inflorescencias que sostienen, nutren y producen la uva.' // [file:7]
+    },
+    {
+      type: 'checklist',
+      badge: 'Raíces',
+      title: 'Funciones de las raíces',
+      instruction: 'Seleccioná las afirmaciones correctas sobre las raíces de la vid.',
+      items: [
+        { text: 'Absorben agua y nutrientes minerales desde el suelo', correct: true },
+        { text: 'Pueden alcanzar profundidades de 50 cm hasta varios metros según el suelo', correct: true },
+        { text: 'Solo sirven de sostén y no participan en el transporte de nutrientes', correct: false },
+        { text: 'Incluyen raicillas muy sensibles que se regeneran cada año', correct: true },
+        { text: 'Se desarrollan principalmente en otoño e invierno, durante la dormancia', correct: false }
+      ],
+      tutor: 'Revisá la descripción de zonas de la raíz y del sistema de raicillas.',
+      explanation: 'Las raíces de la vid absorben agua y nutrientes, pueden profundizar varios metros y se renuevan con un sistema de raicillas finas y sensibles que se generan a partir de raíces viejas en cada temporada de crecimiento.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Sarmiento',
+      title: 'Sarmientos y estructuras asociadas',
+      instruction: 'Describí qué es un sarmiento y qué estructuras principales lleva cada año.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('sarmiento') || v.includes('pampano') || v.includes('brote') || v.includes('caña')) c++;
+        if (v.includes('yemas') || v.includes('yema')) c++;
+        if (v.includes('hojas')) c++;
+        if (v.includes('inflorescencias') || v.includes('racimos')) c++;
+        if (v.includes('zarcillos')) c++;
+        return c >= 3;
+      },
+      tutor: 'Pensá en el sarmiento como la “rama anual” que lleva hojas, racimos, zarcillos y nuevas yemas.',
+      explanation: 'El sarmiento es el brote anual que nace de una yema del año anterior y porta hojas, inflorescencias que originan racimos, zarcillos y nuevas yemas que serán la base del crecimiento de la próxima temporada.' // [file:7]
+    },
+    {
+      type: 'blanks',
+      badge: 'Hoja',
+      title: 'Elementos de la hoja',
+      instruction:
+        'Completá las palabras que describen partes de la hoja de vid.<br><br>' +
+        '1. La ciencia que estudia las hojas para identificar variedades se llama ______.<br>' +
+        '2. La hoja puede tener tres, cinco o siete ______.<br>' +
+        '3. El ______ puede estar presente o no y une la hoja al sarmiento.<br>' +
+        '4. El ______ puede ser velloso, arañoso, glabro o algodonoso.',
+      blanks: ['ampelografia', 'lobulos', 'peciolo', 'enves'],
+      tutor: 'Usá el vocabulario específico: lóbulos, pecíolo, envés, ampelografía.',
+      explanation: 'La ampelografía estudia hojas (lóbulos, pecíolo, envés) para identificar variedades, observando forma, número de lóbulos y tipo de envés.' // [file:7]
+    },
+    {
+      type: 'checklist',
+      badge: 'Baya',
+      title: 'Partes de la baya',
+      instruction: 'Seleccioná las estructuras que forman parte de la baya de uva.',
+      items: [
+        { text: 'Pincel (prolongación de los vasos del cabillo)', correct: true },
+        { text: 'Hollejo o piel del fruto con pruina', correct: true },
+        { text: 'Pulpa rica en agua y azúcares', correct: true },
+        { text: 'Pepitas o semillas en el endocarpio', correct: true },
+        { text: 'Yema latente que dará un nuevo pámpano', correct: false }
+      ],
+      tutor: 'Separá estructuras del fruto (baya) de estructuras de crecimiento (yemas).',
+      explanation: 'La baya incluye pincel, hollejo con pruina, pulpa y pepitas, que en conjunto representan casi todo el peso del racimo y aportan los componentes básicos del vino.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Ciclo',
+      title: 'Ciclo anual de la vid',
+      instruction: 'Resumí las fases principales del ciclo anual de la vid desde el otoño hasta la vendimia siguiente.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('otoño') && (v.includes('caida de hojas') || v.includes('hojas caen'))) c++;
+        if (v.includes('latencia') || v.includes('dormancia') || v.includes('invierno')) c++;
+        if (v.includes('lloro') || v.includes('brotacion') || v.includes('yemas') || v.includes('primavera')) c++;
+        if (v.includes('floracion') || v.includes('polinizacion') || v.includes('cuajado')) c++;
+        if (v.includes('envero') || v.includes('maduracion') || v.includes('cosecha') || v.includes('vendimia')) c++;
+        return c >= 3;
+      },
+      tutor: 'Pensá en la secuencia: caída de hojas, dormancia, brotación, floración, envero, maduración y cosecha.',
+      explanation: 'El ciclo anual incluye caída de hojas y dormancia en invierno, brotación y floración en primavera, envero y maduración en verano, y finalmente la cosecha en el final del verano o inicio del otoño.' // [file:7]
+    },
+    {
+      type: 'traffic',
+      badge: 'Etapas fruto',
+      title: 'Etapas de desarrollo del grano',
+      instruction: 'Marcá en verde las descripciones que corresponden a etapas del grano de uva.',
+      items: [
+        { text: 'Período herbáceo o agraz: grano verde, mucho ácido y poco azúcar', color: 'green' },
+        { text: 'Envero: cambio de color y comienzo de acumulación intensa de azúcar', color: 'green' },
+        { text: 'Maduración: engorde final del grano, aumento de azúcar y disminución de acidez', color: 'green' }
+      ],
+      tutor: 'Ubicá herbáceo, envero y maduración en el tiempo y en la composición de la baya.',
+      explanation: 'El fruto pasa por un período herbáceo rico en ácidos, el envero donde cambia de color y aumenta el azúcar, y la maduración en la que termina de engordar, acumular azúcar y perder acidez.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Factores',
+      title: 'Factores que influyen en la calidad',
+      instruction: 'Nombrá y describí brevemente las cuatro grandes categorías de factores que influyen en la calidad del vino.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tienePerm = v.includes('permanentes') && (v.includes('cepa') || v.includes('clima') || v.includes('suelo'));
+        const tieneVar = v.includes('variables') && (v.includes('temperatura') || v.includes('luminosidad') || v.includes('humedad'));
+        const tieneMod = v.includes('modificables') && (v.includes('riego') || v.includes('abono') || v.includes('poda') || v.includes('orientacion'));
+        const tieneAcc = v.includes('accidentales') && (v.includes('granizo') || v.includes('heladas') || v.includes('plagas') || v.includes('enfermedades'));
+        let c = 0;
+        if (tienePerm) c++;
+        if (tieneVar) c++;
+        if (tieneMod) c++;
+        if (tieneAcc) c++;
+        return c >= 3;
+      },
+      tutor: 'Usá la clasificación del manual: permanentes, variables, modificables y accidentales.',
+      explanation: 'La calidad del vino depende de factores permanentes (cepa, clima, suelo), variables (temperatura, luz, humedad), modificables (riego, fertilización, poda, orientación) y accidentales (clima extremo, plagas y enfermedades).' // [file:7]
+    },
+    {
+      type: 'checklist',
+      badge: 'Terruño',
+      title: 'Terruño o terroir',
+      instruction: 'Seleccioná los elementos que forman parte del concepto de terruño.',
+      items: [
+        { text: 'Topografía y tipo de suelo', correct: true },
+        { text: 'Clima de la región (altitud, vientos, amplitud térmica)', correct: true },
+        { text: 'Técnicas enológicas en bodega exclusivamente', correct: false },
+        { text: 'Ubicación geográfica del viñedo', correct: true },
+        { text: 'Prácticas culturales repetibles que expresan el lugar', correct: true }
+      ],
+      tutor: 'Pensá en la combinación de suelo, clima y ubicación que marcan el carácter del vino.',
+      explanation: 'El terruño es la influencia del entorno geográfico (suelo, topografía, clima, ubicación) sobre el viñedo, que otorga características típicas y repetibles al vino.' // [file:7]
+    }
+  ],
+
+  // ===================== ANÁLISIS =====================
+
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Hoja y calidad',
+      title: 'Importancia de las hojas cercanas al racimo',
+      instruction: 'Analizá por qué las hojas más cercanas al racimo son clave para la maduración de la uva y la calidad del vino.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('fotosintesis') || v.includes('fotosíntesis') || v.includes('azucar')) c++;
+        if (v.includes('hojas proximas') || v.includes('cercanas al racimo')) c++;
+        if (v.includes('madurar') || v.includes('maduracion') || v.includes('acumulacion de azucar')) c++;
+        if (v.includes('vinos de menor calidad') || v.includes('retraso de cosecha') || v.includes('lenta')) c++;
+        return c >= 2;
+      },
+      tutor: 'Conectá la fotosíntesis local con el aporte de azúcares al racimo.',
+      explanation: 'Las hojas cercanas al racimo son las principales responsables de suministrar azúcares a las bayas; si faltan, la acumulación de azúcar se enlentece, se retrasa la cosecha y pueden obtenerse vinos de menor calidad.' // [file:7]
+    },
+    {
+      type: 'checklist',
+      badge: 'Fases',
+      title: 'Etapas del ciclo anual',
+      instruction: 'Seleccioná las afirmaciones correctas sobre el ciclo anual de la vid.',
+      items: [
+        { text: 'En otoño comienza la caída de hojas y el traslado de reservas a tronco y raíz', correct: true },
+        { text: 'Durante el invierno la vid entra en dormancia o latencia', correct: true },
+        { text: 'El “lloro de la planta” indica el reinicio de la circulación de savia en primavera', correct: true },
+        { text: 'La planta no necesita acumular horas de frío para brotar correctamente', correct: false },
+        { text: 'Tras el envero comienza la maduración propiamente dicha', correct: true }
+      ],
+      tutor: 'Repasá cómo se describe cada fase: dormancia, lloro, brotación, floración, envero y maduración.',
+      explanation: 'El manual detalla que la vid acumula horas de frío en dormancia, reanuda la savia con el “lloro”, brota, florece, entra en envero y madura antes de la vendimia.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Herbáceo',
+      title: 'Periodo herbáceo o agraz',
+      instruction: 'Explicá qué caracteriza al periodo herbáceo o agraz en la uva y cómo influye en el perfil del futuro vino.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('50 dias') || v.includes('50 días') || v.includes('noviembre') || v.includes('diciembre')) c++;
+        if (v.includes('verde intenso') || v.includes('clorofila')) c++;
+        if (v.includes('multiplicacion celular') || v.includes('aumento de tamaño')) c++;
+        if (v.includes('acidos') || v.includes('alto contenido de acidez') || v.includes('poco azucar')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en color, acidez, azúcar y estructura del grano en esta fase temprana.',
+      explanation: 'En el período herbáceo la uva es verde intensa, rica en clorofila y ácidos, con poco azúcar, y se centra en la multiplicación celular y crecimiento del grano, lo que influye luego en estructura y frescura del vino.' // [file:7]
+    },
+    {
+      type: 'blanks',
+      badge: 'Envero',
+      title: 'Envero y maduración',
+      instruction:
+        'Completá las frases sobre envero y maduración.<br><br>' +
+        '1. En el ______ las uvas blancas pasan del verde a tonos amarillos y las tintas a rojos de distinta intensidad.<br>' +
+        '2. Durante el envero se incrementa fuertemente el contenido de ______ en la baya.<br>' +
+        '3. En la maduración final disminuye especialmente el ácido ______ de gusto “verde” y “duro”.',
+      blanks: ['envero', 'azucar', 'malico'],
+      tutor: 'Usá los términos clave: envero, azúcar y ácido málico.',
+      explanation: 'El envero marca el cambio de color y aumento de azúcar, mientras que en la maduración se siguen acumulando azúcares y se degrada ácido málico, suavizando el perfil de la uva.' // [file:7]
+    },
+    {
+      type: 'checklist',
+      badge: 'Factores',
+      title: 'Permanentes, variables y modificables',
+      instruction: 'Clasificá los factores según correspondan a permanentes, variables o modificables.',
+      items: [
+        { text: 'La cepa, el clima y el suelo son factores permanentes', correct: true },
+        { text: 'La temperatura, luminosidad y humedad son factores variables', correct: true },
+        { text: 'El riego, la fertilización y la poda son factores modificables', correct: true },
+        { text: 'El granizo y las heladas se consideran factores permanentes', correct: false },
+        { text: 'Las plagas y enfermedades entran dentro de los factores accidentales', correct: true }
+      ],
+      tutor: 'Releé la clasificación del manual antes de marcar.',
+      explanation: 'La viticultura distingue factores permanentes, variables, modificables y accidentales, asignando a cada grupo distintos elementos del entorno y manejo de la vid.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Suelo',
+      title: 'Suelo y calidad del vino',
+      instruction: 'Analizá por qué la vid prefiere suelos relativamente pobres y bien drenados para dar vinos de calidad.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('pobre') || v.includes('pobres en materia organica') || v.includes('no muy ricos')) c++;
+        if (v.includes('drenado') || v.includes('permeable') || v.includes('escurrimiento')) c++;
+        if (v.includes('raíces profundas') || v.includes('profundidad') || v.includes('penetrar')) c++;
+        if (v.includes('concentracion') || v.includes('aromas') || v.includes('colorantes') || v.includes('componentes') || v.includes('calidad')) c++;
+        return c >= 2;
+      },
+      tutor: 'Relacioná suelos pobres y drenados con raíz profunda y concentración en la uva.',
+      explanation: 'Suelos pobres y bien drenados fuerzan a la vid a profundizar sus raíces, lo que favorece la concentración de componentes aromáticos, gustativos y colorantes, mientras que suelos muy fértiles tienden a diluir la calidad.' // [file:7]
+    },
+    {
+      type: 'traffic',
+      badge: 'Clima',
+      title: 'Clima y vid',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre clima y cultivo de la vid.',
+      items: [
+        { text: 'La vid prospera bien entre aproximadamente 11 y 24 °C', color: 'green' },
+        { text: 'Temperaturas de –15 °C prolongadas pueden ser mortales para vides europeas', color: 'green' },
+        { text: 'Temperaturas superiores a 38 °C dificultan la fructificación', color: 'green' }
+      ],
+      tutor: 'Atendé a los rangos térmicos y sus efectos descritos en el manual.',
+      explanation: 'La vid necesita climas templados: soporta cierto rango de temperaturas, pero extremos de frío o calor prolongados dañan o impiden su fructificación.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Poda',
+      title: 'Objetivos de la poda',
+      instruction: 'Analizá por qué la poda es una herramienta clave en la regulación de la producción y la calidad.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('regular la produccion') || v.includes('cantidad de fruta') || v.includes('rendimiento')) c++;
+        if (v.includes('calidad') || v.includes('equilibrio') || v.includes('fruta y madera')) c++;
+        if (v.includes('formacion') || v.includes('fructificacion') || v.includes('poda seca') || v.includes('poda verde')) c++;
+        if (v.includes('vigor') || v.includes('forma de la planta') || v.includes('dimensiones')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en cómo la poda ajusta carga de racimos, forma de la cepa y vigor.',
+      explanation: 'La poda permite seleccionar yemas, controlar la carga de fruta, mantener el equilibrio entre madera y racimos y definir la forma y vigor de la planta, afectando directamente la calidad del vino obtenido.' // [file:7]
+    },
+    {
+      type: 'blanks',
+      badge: 'Poda mixta',
+      title: 'Sistema Guyot',
+      instruction:
+        'Completá las frases sobre la poda mixta tipo Guyot.<br><br>' +
+        '1. En la poda mixta se utilizan dos elementos: el ______ y el cargador.<br>' +
+        '2. El ______ es un sarmiento corto, en la base, que se poda a dos yemas y sirve de reemplazo.<br>' +
+        '3. El ______ es el sarmiento más largo destinado a la próxima producción fructífera.',
+      blanks: ['piton', 'piton', 'cargador'],
+      tutor: 'Recordá cómo se definen pitón y cargador en el sistema Guyot.',
+      explanation: 'En la poda mixta (como Guyot) se combinan pitones cortos, que renuevan la madera de producción, con cargadores largos que llevan la mayor parte de los racimos.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Accidentales',
+      title: 'Factores accidentales y manejo',
+      instruction: 'Elegí uno de estos factores accidentales (heladas, granizo, viento, lluvias excesivas) y explicá cómo afecta a la vid y qué medidas se mencionan para controlarlo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const helada = v.includes('helada') && (v.includes('brote') || v.includes('cosecha') || v.includes('destruye')) &&
+                       (v.includes('riego por aspersion') || v.includes('nieblas artificiales') || v.includes('calentadores') || v.includes('neumaticos'));
+        const granizo = v.includes('granizo') && (v.includes('racimos') || v.includes('hojas') || v.includes('daños')) &&
+                        (v.includes('mallas') || v.includes('antigranizo') || v.includes('seguros') || v.includes('bombardear') || v.includes('cohetes'));
+        const viento = v.includes('viento') && (v.includes('rompe') || v.includes('disemina plagas') || v.includes('enfermedades')) &&
+                       (v.includes('cortinas rompevientos') || v.includes('orientar espaldera'));
+        const lluvia = v.includes('lluvias') && v.includes('pudricion') &&
+                       (v.includes('drenaje') || v.includes('labores') || v.includes('podredumbre'));
+        return helada || granizo || viento || lluvia;
+      },
+      tutor: 'Partí de un factor y mencioná tanto el daño como al menos una medida de mitigación.',
+      explanation: 'Heladas, granizo, vientos y lluvias excesivas pueden destruir brotes, frutos o favorecer enfermedades, por lo que se usan técnicas como riego por aspersión, cortavientos, drenajes, mallas antigranizo y seguros para mitigar su impacto.' // [file:7]
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Vendimia',
+      title: 'Momento óptimo de cosecha',
+      instruction: 'Describí un escenario en el que el enólogo y el viticultor deban decidir adelantar o retrasar la vendimia según el tipo de vino a elaborar.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('cosecha') || v.includes('vendimia')) &&
+          (v.includes('acidez') || v.includes('grado alcoholico') || v.includes('azucar') || v.includes('taninos')) &&
+          (v.includes('adelantar') || v.includes('retrasar') || v.includes('momento justo')) &&
+          (v.includes('vino blanco') || v.includes('tinto') || v.includes('dulce') || v.includes('tipo de vino'))
+        );
+      },
+      tutor: 'Conectá distintos niveles de azúcar y acidez con estilos de vino (más frescos, más alcohólicos, más dulces).',
+      explanation: 'El momento de cosecha define la matriz del vino: cosechar antes o después cambia acidez, grado alcohólico, taninos y estructura, adaptando la uva al estilo buscado.' // [file:7]
+    },
+    {
+      type: 'traffic',
+      badge: 'Enfermedad',
+      title: 'Situaciones de riesgo sanitario',
+      instruction: 'Marcá en verde las situaciones que favorecen enfermedades criptogámicas en el viñedo.',
+      items: [
+        { text: 'Alta humedad ambiental durante floración y maduración', color: 'green' },
+        { text: 'Exceso de vegetación que impide la aireación de los racimos', color: 'green' },
+        { text: 'Suelo bien drenado y poda que abre los brazos y airea el follaje', color: 'red' }
+      ],
+      tutor: 'Pensá en mildiu, oídio y podredumbre gris y sus condiciones favorecedoras.',
+      explanation: 'Humedad alta y vegetación densa favorecen mildiu, oídio y Botrytis, mientras que un viñedo aireado y bien drenado reduce el riesgo de enfermedades.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Heladas',
+      title: 'Heladas primaverales',
+      instruction: 'Describí un escenario de helada primaveral y sus consecuencias sobre la cosecha de ese año.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('helada') || v.includes('congelacion')) &&
+          (v.includes('primavera') || v.includes('despues de la brotacion')) &&
+          (v.includes('brotes') || v.includes('pampanos') || v.includes('yemas')) &&
+          (v.includes('perdida de cosecha') || v.includes('gran perdida') || v.includes('destruccion de la cosecha'))
+        );
+      },
+      tutor: 'Tomá del manual la idea de que heladas debajo de –2 °C tras la brotación destruyen los brotes nuevos.',
+      explanation: 'Heladas primaverales después de la brotación pueden quemar brotes y yemas jóvenes, provocando pérdidas severas o totales de la producción de ese año.' // [file:7]
+    },
+    {
+      type: 'checklist',
+      badge: 'Granizo',
+      title: 'Consecuencias del granizo',
+      instruction: 'Seleccioná los daños directos e indirectos del granizo sobre la vid y la uva.',
+      items: [
+        { text: 'Hendiduras y aplastamiento de los granos de uva', correct: true },
+        { text: 'Agujeros y laceraciones en las hojas con pérdida de área fotosintética', correct: true },
+        { text: 'Mayor facilidad para infecciones por hongos en los tejidos dañados', correct: true },
+        { text: 'Mejor aireación y por tanto mejora automática de la calidad', correct: false },
+        { text: 'Daños en la corteza y el leño de los sarmientos', correct: true }
+      ],
+      tutor: 'Un daño mecánico abre la puerta a enfermedades, no suele ser algo positivo.',
+      explanation: 'El granizo daña hojas, racimos y madera, crea heridas que facilitan la entrada de hongos y reduce la capacidad fotosintética y la calidad de la cosecha.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Filoxera',
+      title: 'Plaga de filoxera',
+      instruction: 'Describí un escenario de viñedo afectado por filoxera y cómo se controla según el manual.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('filoxera') &&
+          (v.includes('raiz') || v.includes('raices') || v.includes('nodulos') || v.includes('nudosidades') || v.includes('tuberosidades')) &&
+          (v.includes('muerte de la planta') || v.includes('podredumbre') || v.includes('debilitamiento')) &&
+          (v.includes('injerto') || v.includes('porta injerto') || v.includes('vides americanas') || v.includes('portainjerto'))
+        );
+      },
+      tutor: 'Incorporá el ciclo radícola/gallícola y la solución de injertar sobre patrones resistentes.',
+      explanation: 'La filoxera ataca las raíces formando nudosidades y provocando podredumbre y muerte de la planta; el control consiste en injertar variedades europeas sobre portainjertos americanos resistentes.' // [file:7]
+    },
+    {
+      type: 'traffic',
+      badge: 'Oidio',
+      title: 'Riesgo de oídio',
+      instruction: 'Marcá en verde las situaciones que favorecen oídio en el viñedo.',
+      items: [
+        { text: 'Veranos con atmósfera seca, días calurosos y noches frescas', color: 'green' },
+        { text: 'Ambiente muy húmedo y lluvioso de forma prolongada', color: 'red' },
+        { text: 'Presencia de brotes jóvenes y racimos en crecimiento', color: 'green' }
+      ],
+      tutor: 'Recordá que el oídio prefiere calor, atmósfera seca y noches frescas.',
+      explanation: 'El oídio se desarrolla con temperaturas elevadas, atmósfera seca y noches frescas, atacando hojas, brotes y racimos y pudiendo arruinar la cosecha.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Mildiu',
+      title: 'Condiciones para mildiu',
+      instruction: 'Describí un escenario climático y de manejo que favorezca el mildiu y sus efectos en el viñedo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('mildiu') &&
+          (v.includes('calido y humedo') || v.includes('clima humedo') || v.includes('nieblas') || v.includes('rocío')) &&
+          (v.includes('manchas de aceite') || v.includes('pelusilla blanca') || v.includes('desecacion de hojas') || v.includes('defoliacion')) &&
+          (v.includes('racimos') || v.includes('brote') || v.includes('sarmientos'))
+        );
+      },
+      tutor: 'Tomá del manual la descripción de manchas de aceite y pelusilla blanca bajo condiciones cálidas y húmedas.',
+      explanation: 'El mildiu aparece en climas cálidos y húmedos, produce manchas de aceite y pelusilla en hojas, desecación y caída, y puede afectar brotes y racimos, provocando pérdidas importantes de cosecha.' // [file:7]
+    },
+    {
+      type: 'checklist',
+      badge: 'Botrytis',
+      title: 'Podredumbre gris',
+      instruction: 'Seleccioná los efectos de Botrytis cinerea sobre la vid y el vino.',
+      items: [
+        { text: 'Podredumbre de racimos durante envero y maduración', correct: true },
+        { text: 'Moho gris característico sobre la superficie de las bayas', correct: true },
+        { text: 'Aumento de la calidad del vino en todos los casos', correct: false },
+        { text: 'Disminución del grado alcohólico y de las materias colorantes', correct: true },
+        { text: 'Incremento de la acidez volátil y de la fijación de SO2 en el vino', correct: true }
+      ],
+      tutor: 'Diferenciá la “podredumbre noble” controlada de la podredumbre gris dañina descrita en el manual.',
+      explanation: 'La podredumbre gris provocada por Botrytis en racimos reduce el grado alcohólico, degrada color y aromas y aumenta acidez volátil y fijación de SO2, perjudicando la calidad si no está controlada.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Riego',
+      title: 'Riego y ciclo de la planta',
+      instruction: 'Describí un escenario de manejo de riego a lo largo de la temporada y sus riesgos si se aplica en momentos inadecuados.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const mencionaMetodos = v.includes('goteo') || v.includes('aspersión') || v.includes('surcos') || v.includes('pendientes');
+        const mencionaSuspension = v.includes('suspender') && (v.includes('floracion') || v.includes('fecundacion') || v.includes('aborto de flores'));
+        const mencionaEnvero = v.includes('envero') || v.includes('hasta el envero no debe faltar agua');
+        return mencionaMetodos && (mencionaSuspension || mencionaEnvero);
+      },
+      tutor: 'Usá la idea del manual: suspender riego en floración-fecundación, asegurar agua hasta envero.',
+      explanation: 'El riego debe gestionarse según el ciclo: se evita en floración para no favorecer aborto de flores, se asegura agua hasta el envero y se controla al final para no diluir componentes ni favorecer enfermedades.' // [file:7]
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Racimos',
+      title: 'Formas de racimos',
+      instruction: 'Seleccioná las formas de racimo que se describen en el manual.',
+      items: [
+        { text: 'Cilíndrico, cónico y truncado', correct: true },
+        { text: 'Alado y cónico con alas', correct: true },
+        { text: 'Compuesto', correct: true },
+        { text: 'En espiga y panícula', correct: false },
+        { text: 'Esférico perfecto', correct: false }
+      ],
+      tutor: 'Tomá directamente la clasificación de “formas de racimos” que aparece en el texto.',
+      explanation: 'El manual enumera formas de racimos como cilíndrico, cónico, truncado, alado, cónico con alas y compuesto para describir la morfología de la inflorescencia-fruto.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Observación',
+      title: 'Reconocimiento de bayas',
+      instruction: 'Si tuvieras un racimo frente a vos, ¿qué elementos observarías para reconocer la variedad usando lo aprendido?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('forma de la hoja') || v.includes('ampelografia') || v.includes('lobulos') || v.includes('enves')) c++;
+        if (v.includes('forma de la baya') || v.includes('esferica') || v.includes('ovoide') || v.includes('elipsoidal')) c++;
+        if (v.includes('color') || v.includes('hollejo') || v.includes('pruina')) c++;
+        if (v.includes('forma de racimo') || v.includes('conico') || v.includes('cilindrico') || v.includes('alado')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en hoja, forma y color de racimo y bayas como pistas de identificación.',
+      explanation: 'La identificación varietal se apoya en la forma y envés de las hojas, el tipo de racimo, la forma de la baya y el color y grosor del hollejo con su pruina.' // [file:7]
+    },
+    {
+      type: 'blanks',
+      badge: 'Poda seca',
+      title: 'Poda seca y verde',
+      instruction:
+        'Completá las frases sobre tipos de poda.<br><br>' +
+        '1. La poda ______ se realiza en invierno sobre pámpanos y sarmientos.<br>' +
+        '2. La poda ______ se realiza en primavera y verano (desbrote, pellizco, deshoje, raleo).<br>' +
+        '3. La poda de ______ se aplica en cepas nuevas durante los primeros años.<br>' +
+        '4. La poda de ______ se realiza en plantas ya formadas para regular la producción.',
+      blanks: ['seca', 'verde', 'formacion', 'fructificacion'],
+      tutor: 'Respetá los términos usados: seca/verde y formación/fructificación.',
+      explanation: 'El manual distingue poda seca (invierno) y poda verde (primavera-verano), y dentro de la seca la poda de formación (cepas jóvenes) y de fructificación (cepas en producción).' // [file:7]
+    },
+    {
+      type: 'traffic',
+      badge: 'Poda verde',
+      title: 'Operaciones de poda verde',
+      instruction: 'Marcá en verde las operaciones que corresponden a poda verde.',
+      items: [
+        { text: 'Desbrote cuando los brotes miden unos 15 cm', color: 'green' },
+        { text: 'Pellizco del extremo del brote dejando hojas por encima del último racimo', color: 'green' },
+        { text: 'Poda de formación en cepas nuevas durante el invierno', color: 'red' },
+        { text: 'Deshoje de la base de los pámpanos desde el envero', color: 'green' }
+      ],
+      tutor: 'Tomá la lista de desbrote, pellizco, desmoche, despampanado, deshoje, incisión y raleo de fruta.',
+      explanation: 'Las operaciones de poda verde incluyen desbrote, pellizco, desmoche, despampanado, deshoje, incisión anular y raleo de fruta, todas realizadas en periodo vegetativo.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Riego práctico',
+      title: 'Plan de riego en viñedo seco',
+      instruction: 'Diseñá un esquema simple de riego para un viñedo en zona de verano seco, mencionando al menos dos métodos y momentos críticos.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const metodo1 = v.includes('surcos') || v.includes('inundacion') || v.includes('pendiente');
+        const metodo2 = v.includes('aspersión') || v.includes('goteo');
+        const momentos =
+          v.includes('floracion') || v.includes('fecundacion') || v.includes('envero') || v.includes('maduracion') || v.includes('suspender');
+        return (metodo1 || metodo2) && momentos;
+      },
+      tutor: 'No hace falta mucha precisión técnica: alcanza con mencionar métodos y cuidados básicos.',
+      explanation: 'En zonas de verano seco se usan riegos por surcos, aspersión o goteo, cuidando de suspender el riego en floración y asegurar agua suficiente hasta el envero sin encharcar el suelo.' // [file:7]
+    },
+    {
+      type: 'checklist',
+      badge: 'Multiplicación',
+      title: 'Multiplicación vegetativa',
+      instruction: 'Seleccioná las formas de multiplicación vegetativa de la vid que menciona el manual.',
+      items: [
+        { text: 'Estacas', correct: true },
+        { text: 'Acodos', correct: true },
+        { text: 'Injertos', correct: true },
+        { text: 'Siembra por semillas en campo comercial', correct: false },
+        { text: 'Micropropagación in vitro (no mencionada en el manual)', correct: false }
+      ],
+      tutor: 'Separá multiplicación vegetal (estacas, acodos, injertos) de reproducción sexual por semilla.',
+      explanation: 'Aunque la vid puede reproducirse por semilla, en viticultura se usa sobre todo la multiplicación vegetativa por estacas, acodos e injertos, para mantener las características varietales y resistencias.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Estacas',
+      title: 'Elección de estacas',
+      instruction: 'Indicá qué características debe tener una buena estaca para plantación, según el tipo de suelo y clima.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('30') || v.includes('40 cm') || v.includes('3') || v.includes('6 yemas')) c++;
+        if (v.includes('suelo humedo') || v.includes('arcilloso') || v.includes('frio')) c++;
+        if (v.includes('arenoso') || v.includes('pedregoso') || v.includes('clima calido')) c++;
+        if (v.includes('pata de mula') || v.includes('madera de dos años')) c++;
+        return c >= 2;
+      },
+      tutor: 'Usá las recomendaciones del manual sobre longitud, número de yemas y tipo de suelo.',
+      explanation: 'Las estacas suelen medir 30–40 cm y llevar 3–6 yemas; en suelos húmedos y fríos conviene usar estacas más cortas y en suelos arenosos y cálidos, estacas algo más largas, preferentemente “a pata de mula” para buen arraigo.' // [file:7]
+    },
+    {
+      type: 'traffic',
+      badge: 'Conducción',
+      title: 'Sistemas de conducción',
+      instruction: 'Marcá en verde las descripciones correctas de sistemas de conducción.',
+      items: [
+        { text: 'Sistema de copa o vaso: tronco corto y brazos en abanico, buena aireación pero difícil mecanización', color: 'green' },
+        { text: 'Espaldera: sarmientos atados a alambres horizontales, mejora insolación y maduración', color: 'green' },
+        { text: 'Parral: ramas sostenidas en una estructura alta de alambres, racimos colgando y fácil cosecha', color: 'green' }
+      ],
+      tutor: 'Revisá la unidad de sistemas de conducción y sus características.',
+      explanation: 'La copa o vaso favorece aireación de la cepa, la espaldera facilita insolación y manejo, y los parrales elevan la vegetación y permiten cosechar racimos colgantes con comodidad.' // [file:7]
+    },
+    {
+      type: 'text',
+      badge: 'Terruño práctico',
+      title: 'Elegir lugar para viñedo',
+      instruction: 'Suponé que debés elegir un terreno para plantar viña. Indicá tres condiciones de clima y suelo que buscarías según el manual.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('suelo pobre') || v.includes('pobre en materia organica') || v.includes('calizo') || v.includes('siliceo')) c++;
+        if (v.includes('bien drenado') || v.includes('permeable') || v.includes('escurrimiento')) c++;
+        if (v.includes('clima templado') || v.includes('verano seco') || v.includes('amplitud termica') || v.includes('lluvias menores a 600')) c++;
+        return c >= 2;
+      },
+      tutor: 'Usá las recomendaciones de “terruño” y tipos de suelo adecuados.',
+      explanation: 'Para un viñedo de calidad se buscan suelos pobres, calizos o silíceos, bien drenados, en climas templados, de veranos secos, con buena amplitud térmica y precipitaciones moderadas.' // [file:7]
+    },
+    {
+      type: 'checklist',
+      badge: 'Prácticas',
+      title: 'Buenas prácticas vitícolas',
+      instruction: 'Seleccioná las prácticas que contribuyen a una viticultura de calidad.',
+      items: [
+        { text: 'Controlar el rendimiento mediante poda y raleo de fruta', correct: true },
+        { text: 'Permitir excesivo vigor y grandes rendimientos sin regulación', correct: false },
+        { text: 'Mantener el viñedo aireado para reducir enfermedades', correct: true },
+        { text: 'Adecuar la orientación del viñedo para aprovechar mejor el sol', correct: true },
+        { text: 'Aplicar riego abundante justo antes de la vendimia para aumentar peso de la uva', correct: false }
+      ],
+      tutor: 'Pensá en prácticas que equilibren cantidad y calidad favoreciendo la sanidad del viñedo.',
+      explanation: 'La calidad se favorece regulando el rendimiento, manteniendo buena aireación, orientando el viñedo adecuadamente y evitando excesos de agua y vigor que diluyan la calidad.' // [file:7]
+    }
+  ]
+
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
